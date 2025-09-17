@@ -1,0 +1,1701 @@
+-------------------- Log Start | Mon Sep 15 04:19:16 2025 --------------------
+platform: Linux-6.12.34+rpt-rpi-v8-aarch64-with-glibc2.36
+data_path: /home/pi/printer_data
+is_default_data_path: False
+config_file: /home/pi/printer_data/config/moonraker.conf
+backup_config: /home/pi/printer_data/config/.moonraker.conf.bkp
+startup_warnings: []
+verbose: False
+debug: False
+asyncio_debug: False
+is_backup_config: False
+is_python_package: False
+instance_uuid: c75785478569477091eeabee8f32c696
+unix_socket_path: /home/pi/printer_data/comms/moonraker.sock
+structured_logging: False
+software_version: v0.9.3-107-gdf3965e
+git_branch: master
+git_remote: origin
+git_repo_url: https://github.com/Arksine/moonraker.git
+modified_files: []
+unofficial_components: []
+log_file: /home/pi/printer_data/logs/moonraker.log
+python_version: 3.11.2 (main, Apr 28 2025, 14:11:48) [GCC 12.2.0]
+launch_args: /home/pi/moonraker-env/bin/python /home/pi/moonraker/moonraker/moonraker.py -d /home/pi/printer_data
+msgspec_enabled: False
+uvloop_enabled: False
+
+#################### Moonraker Configuration ####################
+
+[server]
+host = 0.0.0.0
+port = 7125
+klippy_uds_address = /home/pi/printer_data/comms/klippy.sock
+
+[authorization]
+trusted_clients = 
+	10.0.0.0/16
+	10.0.0.0/8
+	127.0.0.0/8
+	169.254.0.0/16
+	172.16.0.0/12
+	192.168.0.0/16
+	FE80::/10
+	::1/128
+cors_domains = 
+	http://*.lan
+	http://*.local
+	https://my.mainsail.xyz
+	http://my.mainsail.xyz
+	https://app.fluidd.xyz
+	http://app.fluidd.xyz
+
+[octoprint_compat]
+
+[history]
+
+[update_manager]
+channel = dev
+refresh_interval = 168
+
+[update_manager beacon]
+type = git_repo
+channel = dev
+path = ~/beacon_klipper
+origin = https://github.com/beacon3d/beacon_klipper.git
+env = ~/klippy-env/bin/python
+requirements = requirements.txt
+install_script = install.sh
+is_system_service = False
+managed_services = klipper
+info_tags = 
+	desc=Beacon Surface Scanner
+
+[update_manager Klipper-Adaptive-Meshing-Purging]
+type = git_repo
+channel = dev
+path = ~/Klipper-Adaptive-Meshing-Purging
+origin = https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging.git
+managed_services = klipper
+primary_branch = main
+
+[file_manager]
+enable_object_processing = True
+
+[update_manager octoeverywhere]
+type = git_repo
+channel = beta
+path = /home/pi/octoeverywhere
+origin = https://github.com/QuinnDamerell/OctoPrint-OctoEverywhere.git
+env = /home/pi/octoeverywhere-env/bin/python
+requirements = requirements.txt
+install_script = install.sh
+managed_services = 
+	octoeverywhere
+
+[announcements]
+subscriptions = 
+	octoeverywhere
+
+[update_manager crowsnest]
+type = git_repo
+path = ~/crowsnest
+origin = https://github.com/mainsail-crew/crowsnest.git
+managed_services = crowsnest
+install_script = tools/pkglist.sh
+
+[update_manager sonar]
+type = git_repo
+path = ~/sonar
+origin = https://github.com/mainsail-crew/sonar.git
+primary_branch = main
+managed_services = sonar
+install_script = tools/install.sh
+
+#################################################################
+All Configuration Files:
+/home/pi/printer_data/config/moonraker.conf
+/home/pi/printer_data/config/octoeverywhere-system.cfg
+#################################################################
+Loading Sqlite database provider. Sqlite Version: 3.40.1
+Unsafe Shutdown Count: 54
+
+System Info:
+
+***python***
+  version: (3, 11, 2, 'final', 0)
+  version_string: 3.11.2 (main, Apr 28 2025, 14:11:48) [GCC 12.2.0]
+
+***cpu_info***
+  cpu_count: 4
+  bits: 32bit
+  processor: aarch64
+  cpu_desc: 
+  serial_number: 100000000a426992
+  hardware_desc: 
+  model: Raspberry Pi 4 Model B Rev 1.2
+  total_memory: 3888056
+  memory_units: kB
+
+***sd_info***
+  manufacturer_id: 03
+  manufacturer: Sandisk
+  oem_id: 5344
+  product_name: SR64G
+  product_revision: 8.6
+  serial_number: 83779751
+  manufacturer_date: 7/2023
+  capacity: 59.5 GiB
+  total_bytes: 63864569856
+
+***distribution***
+  name: Raspbian GNU/Linux 12 (bookworm)
+  id: raspbian
+  version: 12
+  version_parts: {'major': '12', 'minor': '', 'build_number': ''}
+  like: debian
+  codename: bookworm
+  release_info: {}
+  kernel_version: 6.12.34+rpt-rpi-v8
+
+***virtualization***
+  virt_type: none
+  virt_identifier: none
+
+***network***
+
+***canbus***
+
+***Allowed Services***
+  klipper_mcu
+  webcamd
+  MoonCord
+  KlipperScreen
+  moonraker-telegram-bot
+  moonraker-obico
+  sonar
+  crowsnest
+  octoeverywhere
+  ratos-configurator
+Module libcamera unavailable, import failed
+
+Systemd unit moonraker.service:
+unit_name: moonraker.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['network-online.target', 'sysinit.target', 'system.slice', '-.mount']
+**After=['network-online.target', 'systemd-journald.socket', '-.mount', 'basic.target', 'sysinit.target', 'system.slice']
+**SupplementaryGroups=['moonraker-admin']
+**EnvironmentFiles=/home/pi/printer_data/systemd/moonraker.env
+**ExecStart=/home/pi/moonraker-env/bin/python $MOONRAKER_ARGS
+**WorkingDirectory=/home/pi/moonraker
+**FragmentPath=/etc/systemd/system/moonraker.service
+**Description=API Server for Klipper SV1
+**User=pi
+
+Systemd unit klipper.service:
+unit_name: klipper.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['system.slice', 'sysinit.target', '-.mount']
+**After=['network-online.target', 'systemd-journald.socket', 'basic.target', '-.mount', 'sysinit.target', 'system.slice']
+**SupplementaryGroups=[]
+**EnvironmentFiles=/home/pi/printer_data/systemd/klipper.env
+**ExecStart=/home/pi/klippy-env/bin/python $KLIPPER_ARGS
+**WorkingDirectory=/home/pi/klipper
+**FragmentPath=/etc/systemd/system/klipper.service
+**Description=Klipper 3D Printer Firmware SV1
+**User=pi
+Git Repo moonraker: No warnings detected
+Git Repo klipper: No warnings detected
+Git Repo beacon: No warnings detected
+Git Repo Klipper-Adaptive-Meshing-Purging: No warnings detected
+Git Repo octoeverywhere: No warnings detected
+Git Repo crowsnest: No warnings detected
+Git Repo sonar: No warnings detected
+Klipper Version: v0.13.0-255-gbb88985b8-dirty
+2025-09-15 00:19:16,507 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 127.0.0.1
+2025-09-15 00:19:16,507 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 192.168.68.56
+2025-09-15 00:19:16,508 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 192.168.68.64
+2025-09-15 00:25:01,538 [websockets.py:write_to_socket()] - Websocket closed while writing: 4099525584
+2025-09-15 00:25:06,226 [websockets.py:on_close()] - Websocket Closed: ID: 4099525584 Close Code: None, Close Reason: None, Pong Time Elapsed: 45.00
+2025-09-15 00:29:16,510 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 192.168.68.72
+2025-09-15 05:35:00,348 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.68.56
+2025-09-15 05:35:00,349 [application.py:log_request()] - 101 GET /websocket (192.168.68.56) [_TRUSTED_USER_] 3.18ms
+2025-09-15 05:35:00,350 [websockets.py:open()] - Websocket Opened: ID: 4101564272, Proxied: True, User Agent: Mozilla/5.0 (X11; Linux x86_64; rv:142.0) Gecko/20100101 Firefox/142.0, Host Name: klippersetup.local
+2025-09-15 05:35:00,358 [websockets.py:_handle_identify()] - Websocket 4101564272 Client Identified - Name: OctoEverywhere-BrowserAgent, Version: 1.0.0, Type: web
+2025-09-15 05:35:11,421 [application.py:log_request()] - 101 GET /websocket?token=LEQBGKCEQ2V5H7SQST2XRUIIUDAB77FI (192.168.68.56) [_TRUSTED_USER_] 2.30ms
+2025-09-15 05:35:11,421 [websockets.py:open()] - Websocket Opened: ID: 4110644048, Proxied: True, User Agent: Mozilla/5.0 (X11; Linux x86_64; rv:142.0) Gecko/20100101 Firefox/142.0, Host Name: klippersetup.local
+2025-09-15 05:35:11,427 [websockets.py:_handle_identify()] - Websocket 4110644048 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2025-09-15 05:35:11,430 [file_manager.py:get_file_list()] - Updating File List <config>...
+2025-09-15 06:39:16,581 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 192.168.68.56
+2025-09-15 09:50:23,013 [websockets.py:write_to_socket()] - Websocket closed while writing: 4101564272
+2025-09-15 09:50:27,417 [websockets.py:on_close()] - Websocket Closed: ID: 4101564272 Close Code: None, Close Reason: None, Pong Time Elapsed: 44.94
+2025-09-15 09:50:33,668 [websockets.py:write_to_socket()] - Websocket closed while writing: 4110644048
+2025-09-15 09:50:38,462 [websockets.py:on_close()] - Websocket Closed: ID: 4110644048 Close Code: None, Close Reason: None, Pong Time Elapsed: 44.92
+2025-09-15 16:24:26,966 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.68.56
+2025-09-15 16:24:26,970 [application.py:log_request()] - 101 GET /websocket (192.168.68.56) [_TRUSTED_USER_] 5.30ms
+2025-09-15 16:24:26,971 [websockets.py:open()] - Websocket Opened: ID: 4101563088, Proxied: True, User Agent: Mozilla/5.0 (X11; Linux x86_64; rv:142.0) Gecko/20100101 Firefox/142.0, Host Name: klippersetup.local
+2025-09-15 16:24:26,976 [websockets.py:_handle_identify()] - Websocket 4101563088 Client Identified - Name: OctoEverywhere-BrowserAgent, Version: 1.0.0, Type: web
+2025-09-15 16:24:26,987 [application.py:log_request()] - 101 GET /websocket?token=5MIDC7APX2BGFIYSU2DYHLOOKGHLZXC3 (192.168.68.56) [_TRUSTED_USER_] 2.43ms
+2025-09-15 16:24:26,988 [websockets.py:open()] - Websocket Opened: ID: 4099817680, Proxied: True, User Agent: Mozilla/5.0 (X11; Linux x86_64; rv:142.0) Gecko/20100101 Firefox/142.0, Host Name: klippersetup.local
+2025-09-15 16:24:26,992 [websockets.py:_handle_identify()] - Websocket 4099817680 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2025-09-15 16:24:26,996 [file_manager.py:get_file_list()] - Updating File List <config>...
+2025-09-15 16:24:57,283 [application.py:log_request()] - 101 GET /websocket (192.168.68.56) [_TRUSTED_USER_] 3.09ms
+2025-09-15 16:24:57,284 [websockets.py:open()] - Websocket Opened: ID: 4099787536, Proxied: True, User Agent: BBL-Slicer/v01.10.01.50 (dark) Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko), Host Name: 192.168.68.124
+2025-09-15 16:24:57,300 [websockets.py:_handle_identify()] - Websocket 4099787536 Client Identified - Name: OctoEverywhere-BrowserAgent, Version: 1.0.0, Type: web
+2025-09-15 16:24:57,379 [application.py:log_request()] - 101 GET /websocket?token=WUEE3DMPJBEE4AYKRWQZJ3MVTVHQ5FNA (192.168.68.56) [_TRUSTED_USER_] 1.85ms
+2025-09-15 16:24:57,380 [websockets.py:open()] - Websocket Opened: ID: 4099466416, Proxied: False, User Agent: BBL-Slicer/v01.10.01.50 (dark) Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko), Host Name: 192.168.68.124
+2025-09-15 16:24:57,386 [websockets.py:_handle_identify()] - Websocket 4099466416 Client Identified - Name: fluidd, Version: 1.34.4-564242b, Type: web
+2025-09-15 16:24:57,388 [file_manager.py:get_file_list()] - Updating File List <config>...
+2025-09-15 16:25:05,552 [websockets.py:on_close()] - Websocket Closed: ID: 4099466416 Close Code: 1001, Close Reason: None, Pong Time Elapsed: 8.17
+2025-09-15 16:25:05,554 [websockets.py:on_close()] - Websocket Closed: ID: 4099787536 Close Code: 1001, Close Reason: None, Pong Time Elapsed: 8.27
+2025-09-15 16:25:05,774 [application.py:log_request()] - 101 GET /websocket (192.168.68.56) [_TRUSTED_USER_] 3.88ms
+2025-09-15 16:25:05,775 [websockets.py:open()] - Websocket Opened: ID: 4099819216, Proxied: True, User Agent: BBL-Slicer/v01.10.01.50 (dark) Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko), Host Name: 192.168.68.124
+2025-09-15 16:25:05,786 [websockets.py:_handle_identify()] - Websocket 4099819216 Client Identified - Name: OctoEverywhere-BrowserAgent, Version: 1.0.0, Type: web
+2025-09-15 16:25:05,832 [application.py:log_request()] - 101 GET /websocket?token=7KTG2BF4WGHLELM7ANHLESQO45JGJRKC (192.168.68.56) [_TRUSTED_USER_] 2.25ms
+2025-09-15 16:25:05,832 [websockets.py:open()] - Websocket Opened: ID: 4101576336, Proxied: False, User Agent: BBL-Slicer/v01.10.01.50 (dark) Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko), Host Name: 192.168.68.124
+2025-09-15 16:25:05,837 [websockets.py:_handle_identify()] - Websocket 4101576336 Client Identified - Name: fluidd, Version: 1.34.4-564242b, Type: web
+2025-09-15 16:25:05,840 [file_manager.py:get_file_list()] - Updating File List <config>...
+2025-09-15 16:41:00,264 [application.py:prepare()] - Upload Request Received from 192.168.68.56
+Content-Type: multipart/form-data; boundary=------------------------C7XWh1xc0TphuIPmunQ6MZ
+2025-09-15 16:41:00,455 [application.py:post()] - Processing Uploaded File: Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 16:41:00,820 [shell_command.py:pipe_data_received()] - INFO:prepropress_cancellation:Shapely not found, complex hulls disabled
+
+2025-09-15 16:41:00,823 [shell_command.py:pipe_data_received()] - INFO:metadata:Performing Object Processing on file: Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode, sliced by OrcaSlicer
+
+2025-09-15 16:41:01,547 [shell_command.py:_check_proc_success()] - Command (/home/pi/moonraker-env/bin/python /home/pi/moonraker/moonraker/components/file_manager/metadata.py -c /tmp/metacfg-b5qu0qjt.json) successfully finished
+2025-09-15 16:41:01,549 [klippy_apis.py:start_print()] - Requesting Job Start, filename = Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 16:41:01,572 [application.py:log_request()] - 201 POST /api/files/local (192.168.68.56) [_TRUSTED_USER_] 1308.95ms
+2025-09-15 16:41:01,577 [job_state.py:_send_job_event()] - Job Started: Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 16:42:40,348 [application.py:prepare()] - Upload Request Received from 192.168.68.56
+Content-Type: multipart/form-data; boundary=------------------------cSMd1DSErlhTrh6LOLqcQG
+2025-09-15 16:42:40,701 [application.py:post()] - Processing Uploaded File: Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 16:42:41,059 [shell_command.py:pipe_data_received()] - INFO:prepropress_cancellation:Shapely not found, complex hulls disabled
+
+2025-09-15 16:42:41,061 [shell_command.py:pipe_data_received()] - INFO:metadata:Performing Object Processing on file: Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode, sliced by OrcaSlicer
+
+2025-09-15 16:42:41,772 [shell_command.py:_check_proc_success()] - Command (/home/pi/moonraker-env/bin/python /home/pi/moonraker/moonraker/components/file_manager/metadata.py -c /tmp/metacfg-koxamohx.json) successfully finished
+2025-09-15 16:42:41,774 [klippy_apis.py:start_print()] - Requesting Job Start, filename = Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 16:42:42,181 [job_state.py:_send_job_event()] - Job Started: Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 16:42:42,566 [application.py:log_request()] - 201 POST /api/files/local (192.168.68.56) [_TRUSTED_USER_] 2219.54ms
+2025-09-15 16:45:30,524 [application.py:prepare()] - Upload Request Received from 192.168.68.56
+Content-Type: 
+2025-09-15 16:45:30,568 [application.py:prepare()] - Upload Request Received from 192.168.68.56
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryb1AFKBIAAn8QvCai
+2025-09-15 16:45:30,608 [application.py:post()] - Processing Uploaded File: misc-macros.cfg
+2025-09-15 16:45:30,618 [application.py:log_request()] - 201 POST /server/files/upload (192.168.68.56) [_TRUSTED_USER_] 51.36ms
+2025-09-15 16:45:31,717 [klippy_connection.py:_on_connection_closed()] - Klippy Connection Removed
+2025-09-15 16:45:31,726 [websockets.py:on_close()] - Websocket Closed: ID: 4101450864 Close Code: 1000, Close Reason: None, Pong Time Elapsed: 5.14
+2025-09-15 16:45:31,802 [common.py:build_error()] - JSON-RPC Request Error - Requested Method: printer.info, Code: 503, Message: Klippy Host not connected
+2025-09-15 16:45:31,807 [common.py:build_error()] - JSON-RPC Request Error - Requested Method: printer.info, Code: 503, Message: Klippy Host not connected
+2025-09-15 16:45:32,985 [klippy_connection.py:_do_connect()] - Klippy Connection Established
+2025-09-15 16:45:33,737 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 127.0.0.1
+2025-09-15 16:45:33,738 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.66ms
+2025-09-15 16:45:33,739 [websockets.py:open()] - Websocket Opened: ID: 4080644816, Proxied: False, User Agent: , Host Name: 0.0.0.0
+2025-09-15 16:45:33,747 [websockets.py:_handle_identify()] - Websocket 4080644816 Client Identified - Name: OctoEverywhere, Version: 4.3.20, Type: agent
+2025-09-15 16:45:35,933 [klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+2025-09-15 16:45:35,935 [klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+2025-09-15 16:45:36,183 [job_state.py:_handle_started()] - Job state initialized: standby
+2025-09-15 16:45:36,433 [klippy_connection.py:_check_ready()] - Klippy ready
+2025-09-15 16:45:36,943 [data_store.py:_init_sensors()] - Configuring available sensors: ['heater_bed', 'temperature_sensor beacon_coil', 'extruder']
+2025-09-15 16:45:43,025 [application.py:prepare()] - Upload Request Received from 192.168.68.56
+Content-Type: multipart/form-data; boundary=------------------------uSXX7PxkzxZ4t5PWdaijhv
+2025-09-15 16:45:43,623 [application.py:post()] - Processing Uploaded File: Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 16:45:44,005 [shell_command.py:pipe_data_received()] - INFO:prepropress_cancellation:Shapely not found, complex hulls disabled
+
+2025-09-15 16:45:44,006 [shell_command.py:pipe_data_received()] - INFO:metadata:Performing Object Processing on file: Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode, sliced by OrcaSlicer
+
+2025-09-15 16:45:44,743 [shell_command.py:_check_proc_success()] - Command (/home/pi/moonraker-env/bin/python /home/pi/moonraker/moonraker/components/file_manager/metadata.py -c /tmp/metacfg-rlfaqp7t.json) successfully finished
+2025-09-15 16:45:44,745 [klippy_apis.py:start_print()] - Requesting Job Start, filename = Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 16:45:44,768 [application.py:log_request()] - 201 POST /api/files/local (192.168.68.56) [_TRUSTED_USER_] 1744.47ms
+2025-09-15 16:45:45,580 [job_state.py:_send_job_event()] - Job Started: Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 17:00:31,632 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.68.63
+2025-09-15 17:00:31,633 [application.py:log_request()] - 101 GET /websocket (192.168.68.63) [_TRUSTED_USER_] 2.27ms
+2025-09-15 17:00:31,634 [websockets.py:open()] - Websocket Opened: ID: 4101617904, Proxied: True, User Agent: Dart/3.8 (dart:io), Host Name: 192.168.68.124
+2025-09-15 17:00:31,696 [websockets.py:_handle_identify()] - Websocket 4101617904 Client Identified - Name: Mobileraker-android, Version: 2.9.2-657, Type: mobile
+2025-09-15 17:00:45,210 [websockets.py:on_close()] - Websocket Closed: ID: 4101617904 Close Code: None, Close Reason: None, Pong Time Elapsed: 3.48
+2025-09-15 17:06:37,176 [application.py:log_request()] - 101 GET /websocket (192.168.68.63) [_TRUSTED_USER_] 2.07ms
+2025-09-15 17:06:37,177 [websockets.py:open()] - Websocket Opened: ID: 4101604816, Proxied: True, User Agent: Dart/3.8 (dart:io), Host Name: 192.168.68.124
+2025-09-15 17:06:37,296 [websockets.py:_handle_identify()] - Websocket 4101604816 Client Identified - Name: Mobileraker-android, Version: 2.9.2-657, Type: mobile
+2025-09-15 17:07:08,487 [websockets.py:on_close()] - Websocket Closed: ID: 4101604816 Close Code: None, Close Reason: None, Pong Time Elapsed: 21.23
+2025-09-15 17:08:48,131 [application.py:prepare()] - Upload Request Received from 192.168.68.56
+Content-Type: multipart/form-data; boundary=------------------------q2Px26Yg8r1ykfQ18916l9
+2025-09-15 17:08:49,339 [application.py:post()] - Processing Uploaded File: Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 17:08:49,740 [shell_command.py:pipe_data_received()] - INFO:prepropress_cancellation:Shapely not found, complex hulls disabled
+
+2025-09-15 17:08:49,742 [shell_command.py:pipe_data_received()] - INFO:metadata:Performing Object Processing on file: Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode, sliced by OrcaSlicer
+
+2025-09-15 17:08:50,462 [shell_command.py:_check_proc_success()] - Command (/home/pi/moonraker-env/bin/python /home/pi/moonraker/moonraker/components/file_manager/metadata.py -c /tmp/metacfg-xiexkech.json) successfully finished
+2025-09-15 17:08:50,464 [klippy_apis.py:start_print()] - Requesting Job Start, filename = Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 17:08:50,488 [application.py:log_request()] - 201 POST /api/files/local (192.168.68.56) [_TRUSTED_USER_] 2357.48ms
+2025-09-15 17:08:51,329 [job_state.py:_send_job_event()] - Job Started: Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 17:18:40,574 [klippy_apis.py:cancel_print()] - Requesting job cancel...
+2025-09-15 17:20:26,277 [application.py:prepare()] - Upload Request Received from 192.168.68.56
+Content-Type: multipart/form-data; boundary=------------------------CCOuhqD2V0U8aR0qFPMKAB
+2025-09-15 17:20:27,497 [application.py:post()] - Processing Uploaded File: Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 17:20:27,885 [shell_command.py:pipe_data_received()] - INFO:prepropress_cancellation:Shapely not found, complex hulls disabled
+
+2025-09-15 17:20:27,887 [shell_command.py:pipe_data_received()] - INFO:metadata:Performing Object Processing on file: Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode, sliced by OrcaSlicer
+
+2025-09-15 17:20:28,980 [shell_command.py:_check_proc_success()] - Command (/home/pi/moonraker-env/bin/python /home/pi/moonraker/moonraker/components/file_manager/metadata.py -c /tmp/metacfg-f9kd9vbw.json) successfully finished
+2025-09-15 17:20:28,982 [klippy_apis.py:start_print()] - Requesting Job Start, filename = Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 17:20:29,004 [application.py:log_request()] - 201 POST /api/files/local (192.168.68.56) [_TRUSTED_USER_] 2727.53ms
+2025-09-15 17:20:29,017 [job_state.py:_send_job_event()] - Job Started: Soda Bottle-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 17:20:52,214 [application.py:log_request()] - 101 GET /websocket (192.168.68.63) [_TRUSTED_USER_] 1.72ms
+2025-09-15 17:20:52,214 [websockets.py:open()] - Websocket Opened: ID: 4080751024, Proxied: True, User Agent: Dart/3.8 (dart:io), Host Name: 192.168.68.124
+2025-09-15 17:20:52,302 [websockets.py:_handle_identify()] - Websocket 4080751024 Client Identified - Name: Mobileraker-android, Version: 2.9.2-657, Type: mobile
+2025-09-15 17:20:59,029 [websockets.py:on_close()] - Websocket Closed: ID: 4080751024 Close Code: None, Close Reason: None, Pong Time Elapsed: 6.82
+2025-09-15 17:49:16,718 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 127.0.0.1
+2025-09-15 18:20:26,728 [websockets.py:write_to_socket()] - Websocket closed while writing: 4101576336
+2025-09-15 18:20:27,069 [websockets.py:write_to_socket()] - Websocket closed while writing: 4099819216
+2025-09-15 18:20:31,619 [websockets.py:on_close()] - Websocket Closed: ID: 4099819216 Close Code: None, Close Reason: None, Pong Time Elapsed: 44.95
+2025-09-15 18:20:31,620 [websockets.py:on_close()] - Websocket Closed: ID: 4101576336 Close Code: None, Close Reason: None, Pong Time Elapsed: 41.00
+2025-09-15 18:20:40,082 [websockets.py:write_to_socket()] - Websocket closed while writing: 4099522896
+2025-09-15 18:20:40,082 [websockets.py:write_to_socket()] - Websocket closed while writing: 4099524176
+2025-09-15 18:20:44,936 [websockets.py:on_close()] - Websocket Closed: ID: 4099522896 Close Code: None, Close Reason: None, Pong Time Elapsed: 44.96
+2025-09-15 18:20:44,937 [websockets.py:on_close()] - Websocket Closed: ID: 4099524176 Close Code: None, Close Reason: None, Pong Time Elapsed: 44.96
+2025-09-15 18:20:48,049 [websockets.py:write_to_socket()] - Websocket closed while writing: 4099817680
+2025-09-15 18:20:48,091 [websockets.py:write_to_socket()] - Websocket closed while writing: 4101563088
+2025-09-15 18:20:52,854 [websockets.py:on_close()] - Websocket Closed: ID: 4101563088 Close Code: None, Close Reason: None, Pong Time Elapsed: 44.84
+2025-09-15 18:20:52,855 [websockets.py:on_close()] - Websocket Closed: ID: 4099817680 Close Code: None, Close Reason: None, Pong Time Elapsed: 44.84
+2025-09-15 18:24:16,725 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 192.168.68.56
+2025-09-15 18:24:16,725 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 192.168.68.63
+2025-09-15 18:49:27,151 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf45bb118>, <Task finished name='Task-1933588' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 18:49:33,295 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf45bb348>, <Task finished name='Task-1933693' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 18:49:39,439 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf29b7b18>, <Task finished name='Task-1933788' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 18:49:44,094 [announcements.py:_fetch_moonlight()] - Failed to update subscription 'moonraker': Timeout while connecting
+2025-09-15 18:49:45,583 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf29b7ed8>, <Task finished name='Task-1933892' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 18:49:48,655 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf1fbf118>, <Task finished name='Task-1933989' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 18:49:54,799 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf29b7d48>, <Task finished name='Task-1934078' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 18:50:00,943 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf45bbde8>, <Task finished name='Task-1934182' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 18:50:07,087 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf1fbf258>, <Task finished name='Task-1934277' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 18:50:10,159 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf1fbf488>, <Task finished name='Task-1934382' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 18:50:11,108 [announcements.py:_fetch_moonlight()] - Failed to update subscription 'klipper': Timeout while connecting
+2025-09-15 18:50:16,303 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf1fbf848>, <Task finished name='Task-1934477' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 18:50:22,447 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf1fbf3e8>, <Task finished name='Task-1934570' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 18:50:28,591 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf1fbf2a8>, <Task finished name='Task-1934670' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 18:50:31,663 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf29b7ed8>, <Task finished name='Task-1934770' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 18:50:37,807 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf45bb7f8>, <Task finished name='Task-1934869' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 18:50:38,120 [announcements.py:_fetch_moonlight()] - Failed to update subscription 'octoeverywhere': Timeout while connecting
+2025-09-15 18:50:43,951 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf29b7d98>, <Task finished name='Task-1934969' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 19:19:29,359 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf45bb168>, <Task finished name='Task-1965931' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 19:19:32,431 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf29b7b18>, <Task finished name='Task-1966035' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 19:19:38,575 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf1fbf758>, <Task finished name='Task-1966130' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 19:19:44,089 [announcements.py:_fetch_moonlight()] - Failed to update subscription 'moonraker': Timeout while connecting
+2025-09-15 19:19:44,719 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf45bb2f8>, <Task finished name='Task-1966235' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 19:19:50,863 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf1fbf528>, <Task finished name='Task-1966330' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 19:19:53,935 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf1fbf488>, <Task finished name='Task-1966423' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 19:20:00,079 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf1fbf4d8>, <Task finished name='Task-1966523' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 19:20:06,223 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf1fbfde8>, <Task finished name='Task-1966623' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 19:20:11,099 [announcements.py:_fetch_moonlight()] - Failed to update subscription 'klipper': Timeout while connecting
+2025-09-15 19:20:12,367 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf1fbf398>, <Task finished name='Task-1966727' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 19:20:15,439 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf1fbfbb8>, <Task finished name='Task-1966822' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 19:20:21,583 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf1fbf708>, <Task finished name='Task-1966916' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 19:20:27,727 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf1fbfe38>, <Task finished name='Task-1967015' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 19:20:33,871 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf45bbbb8>, <Task finished name='Task-1967115' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 19:20:36,943 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf29b7f78>, <Task finished name='Task-1967215' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2025-09-15 19:20:38,111 [announcements.py:_fetch_moonlight()] - Failed to update subscription 'octoeverywhere': Timeout while connecting
+2025-09-15 19:20:43,087 [ioloop.py:_run_callback()] - Exception in callback functools.partial(<function _HTTPConnection.__init__.<locals>.<lambda> at 0xf29b7bb8>, <Task finished name='Task-1967315' coro=<_HTTPConnection.run() done, defined at /home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py:288> exception=gaierror(-3, 'Temporary failure in name resolution')>)
+Traceback (most recent call last):
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/ioloop.py", line 758, in _run_callback
+    ret = callback()
+          ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 285, in <lambda>
+    gen.convert_yielded(self.run()), lambda f: f.result()
+                                               ^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/simple_httpclient.py", line 338, in run
+    stream = await self.tcp_client.connect(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/tcpclient.py", line 269, in connect
+    addrinfo = await self.resolver.resolve(host, port, af)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/moonraker-env/lib/python3.11/site-packages/tornado/netutil.py", line 438, in resolve
+    for fam, _, _, _, address in await asyncio.get_running_loop().getaddrinfo(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 867, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+-------------------- Log Start | Mon Sep 15 23:32:26 2025 --------------------
+platform: Linux-6.12.34+rpt-rpi-v8-aarch64-with-glibc2.36
+data_path: /home/pi/printer_data
+is_default_data_path: False
+config_file: /home/pi/printer_data/config/moonraker.conf
+backup_config: /home/pi/printer_data/config/.moonraker.conf.bkp
+startup_warnings: []
+verbose: False
+debug: False
+asyncio_debug: False
+is_backup_config: False
+is_python_package: False
+instance_uuid: c75785478569477091eeabee8f32c696
+unix_socket_path: /home/pi/printer_data/comms/moonraker.sock
+structured_logging: False
+software_version: v0.9.3-107-gdf3965e
+git_branch: master
+git_remote: origin
+git_repo_url: https://github.com/Arksine/moonraker.git
+modified_files: []
+unofficial_components: []
+log_file: /home/pi/printer_data/logs/moonraker.log
+python_version: 3.11.2 (main, Apr 28 2025, 14:11:48) [GCC 12.2.0]
+launch_args: /home/pi/moonraker-env/bin/python /home/pi/moonraker/moonraker/moonraker.py -d /home/pi/printer_data
+msgspec_enabled: False
+uvloop_enabled: False
+2025-09-15 19:32:26,579 [confighelper.py:read_file()] - Configuration File '/home/pi/printer_data/config/moonraker.conf' parsed, total size: 2588 B
+2025-09-15 19:32:26,579 [server.py:add_log_rollover_item()] - 
+#################### Moonraker Configuration ####################
+
+[server]
+host = 0.0.0.0
+port = 7125
+klippy_uds_address = /home/pi/printer_data/comms/klippy.sock
+
+[authorization]
+trusted_clients = 
+	10.0.0.0/16
+	10.0.0.0/8
+	127.0.0.0/8
+	169.254.0.0/16
+	172.16.0.0/12
+	192.168.0.0/16
+	FE80::/10
+	::1/128
+cors_domains = 
+	http://*.lan
+	http://*.local
+	https://my.mainsail.xyz
+	http://my.mainsail.xyz
+	https://app.fluidd.xyz
+	http://app.fluidd.xyz
+
+[octoprint_compat]
+
+[history]
+
+[update_manager]
+channel = dev
+refresh_interval = 168
+
+[update_manager beacon]
+type = git_repo
+channel = dev
+path = ~/beacon_klipper
+origin = https://github.com/beacon3d/beacon_klipper.git
+env = ~/klippy-env/bin/python
+requirements = requirements.txt
+install_script = install.sh
+is_system_service = False
+managed_services = klipper
+info_tags = 
+	desc=Beacon Surface Scanner
+
+[update_manager Klipper-Adaptive-Meshing-Purging]
+type = git_repo
+channel = dev
+path = ~/Klipper-Adaptive-Meshing-Purging
+origin = https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging.git
+managed_services = klipper
+primary_branch = main
+
+[file_manager]
+enable_object_processing = True
+
+[update_manager octoeverywhere]
+type = git_repo
+channel = beta
+path = /home/pi/octoeverywhere
+origin = https://github.com/QuinnDamerell/OctoPrint-OctoEverywhere.git
+env = /home/pi/octoeverywhere-env/bin/python
+requirements = requirements.txt
+install_script = install.sh
+managed_services = 
+	octoeverywhere
+
+[announcements]
+subscriptions = 
+	octoeverywhere
+
+[update_manager crowsnest]
+type = git_repo
+path = ~/crowsnest
+origin = https://github.com/mainsail-crew/crowsnest.git
+managed_services = crowsnest
+install_script = tools/pkglist.sh
+
+[update_manager sonar]
+type = git_repo
+path = ~/sonar
+origin = https://github.com/mainsail-crew/sonar.git
+primary_branch = main
+managed_services = sonar
+install_script = tools/install.sh
+
+#################################################################
+All Configuration Files:
+/home/pi/printer_data/config/moonraker.conf
+/home/pi/printer_data/config/octoeverywhere-system.cfg
+#################################################################
+2025-09-15 19:32:26,896 [server.py:load_component()] - Component (secrets) loaded
+2025-09-15 19:32:26,913 [server.py:load_component()] - Component (template) loaded
+2025-09-15 19:32:26,920 [server.py:load_component()] - Component (klippy_connection) loaded
+2025-09-15 19:32:27,892 [application.py:__init__()] - Detected Tornado Version 6.5.1
+2025-09-15 19:32:27,894 [server.py:load_component()] - Component (application) loaded
+2025-09-15 19:32:27,935 [server.py:load_component()] - Component (websockets) loaded
+2025-09-15 19:32:28,106 [server.py:add_log_rollover_item()] - Loading Sqlite database provider. Sqlite Version: 3.40.1
+2025-09-15 19:32:28,124 [server.py:add_log_rollover_item()] - Unsafe Shutdown Count: 55
+2025-09-15 19:32:28,130 [server.py:load_component()] - Component (database) loaded
+2025-09-15 19:32:28,475 [server.py:load_component()] - Component (dbus_manager) loaded
+2025-09-15 19:32:28,780 [file_manager.py:__init__()] - Using File System Observer: inotify
+2025-09-15 19:32:28,888 [server.py:load_component()] - Component (file_manager) loaded
+2025-09-15 19:32:28,939 [database.py:register_table()] - Found registered table authorized_users
+2025-09-15 19:32:28,941 [authorization.py:__init__()] - Authorization Configuration Loaded
+Trusted Clients:
+10.0.0.0/16
+10.0.0.0/8
+127.0.0.0/8
+169.254.0.0/16
+172.16.0.0/12
+192.168.0.0/16
+fe80::/10
+::1/128
+CORS Domains:
+http://.*\.lan
+http://.*\.local
+https://my\.mainsail\.xyz
+http://my\.mainsail\.xyz
+https://app\.fluidd\.xyz
+http://app\.fluidd\.xyz
+2025-09-15 19:32:28,945 [server.py:load_component()] - Component (authorization) loaded
+2025-09-15 19:32:28,949 [server.py:load_component()] - Component (klippy_apis) loaded
+2025-09-15 19:32:29,163 [server.py:add_log_rollover_item()] - 
+System Info:
+
+***python***
+  version: (3, 11, 2, 'final', 0)
+  version_string: 3.11.2 (main, Apr 28 2025, 14:11:48) [GCC 12.2.0]
+
+***cpu_info***
+  cpu_count: 4
+  bits: 32bit
+  processor: aarch64
+  cpu_desc: 
+  serial_number: 100000000a426992
+  hardware_desc: 
+  model: Raspberry Pi 4 Model B Rev 1.2
+  total_memory: 3888056
+  memory_units: kB
+
+***sd_info***
+  manufacturer_id: 03
+  manufacturer: Sandisk
+  oem_id: 5344
+  product_name: SR64G
+  product_revision: 8.6
+  serial_number: 83779751
+  manufacturer_date: 7/2023
+  capacity: 59.5 GiB
+  total_bytes: 63864569856
+
+***distribution***
+  name: Raspbian GNU/Linux 12 (bookworm)
+  id: raspbian
+  version: 12
+  version_parts: {'major': '12', 'minor': '', 'build_number': ''}
+  like: debian
+  codename: bookworm
+  release_info: {}
+  kernel_version: 6.12.34+rpt-rpi-v8
+
+***virtualization***
+  virt_type: none
+  virt_identifier: none
+
+***network***
+
+***canbus***
+
+***Allowed Services***
+  klipper_mcu
+  webcamd
+  MoonCord
+  KlipperScreen
+  moonraker-telegram-bot
+  moonraker-obico
+  sonar
+  crowsnest
+  octoeverywhere
+  ratos-configurator
+2025-09-15 19:32:29,169 [server.py:load_component()] - Component (shell_command) loaded
+2025-09-15 19:32:29,169 [machine.py:__init__()] - Using System Provider: systemd_dbus
+2025-09-15 19:32:29,177 [server.py:add_log_rollover_item()] - Module libcamera unavailable, import failed
+2025-09-15 19:32:29,177 [server.py:load_component()] - Component (machine) loaded
+2025-09-15 19:32:29,184 [server.py:load_component()] - Component (data_store) loaded
+2025-09-15 19:32:29,188 [proc_stats.py:__init__()] - Detected 'vcgencmd', throttle checking enabled
+2025-09-15 19:32:29,189 [server.py:load_component()] - Component (proc_stats) loaded
+2025-09-15 19:32:29,192 [server.py:load_component()] - Component (job_state) loaded
+2025-09-15 19:32:29,197 [server.py:load_component()] - Component (job_queue) loaded
+2025-09-15 19:32:29,204 [database.py:register_table()] - Found registered table job_history
+2025-09-15 19:32:29,204 [database.py:register_table()] - Found registered table job_totals
+2025-09-15 19:32:29,206 [server.py:load_component()] - Component (history) loaded
+2025-09-15 19:32:29,224 [server.py:load_component()] - Component (http_client) loaded
+2025-09-15 19:32:29,237 [server.py:load_component()] - Component (announcements) loaded
+2025-09-15 19:32:29,244 [server.py:load_component()] - Component (webcam) loaded
+2025-09-15 19:32:29,251 [server.py:load_component()] - Component (extensions) loaded
+2025-09-15 19:32:29,344 [base_deploy.py:log_info()] - Git Repo moonraker: Detected virtualenv: /home/pi/moonraker-env
+2025-09-15 19:32:29,347 [base_deploy.py:log_info()] - Git Repo klipper: Detected virtualenv: /home/pi/klippy-env
+2025-09-15 19:32:29,350 [base_deploy.py:log_info()] - Git Repo beacon: Option 'env' is deprecated, use 'virtualenv' instead.
+2025-09-15 19:32:29,351 [base_deploy.py:log_info()] - Git Repo beacon: Detected virtualenv: /home/pi/klippy-env
+2025-09-15 19:32:29,360 [base_deploy.py:log_info()] - Git Repo octoeverywhere: Option 'env' is deprecated, use 'virtualenv' instead.
+2025-09-15 19:32:29,361 [base_deploy.py:log_info()] - Git Repo octoeverywhere: Detected virtualenv: /home/pi/octoeverywhere-env
+2025-09-15 19:32:29,379 [server.py:load_component()] - Component (update_manager) loaded
+2025-09-15 19:32:29,386 [server.py:load_component()] - Component (octoprint_compat) loaded
+2025-09-15 19:32:29,388 [server.py:_initialize_component()] - Performing Component Post Init: [database]
+2025-09-15 19:32:29,436 [server.py:_initialize_component()] - Performing Component Post Init: [dbus_manager]
+2025-09-15 19:32:29,589 [server.py:_initialize_component()] - Performing Component Post Init: [authorization]
+2025-09-15 19:32:29,591 [server.py:_initialize_component()] - Performing Component Post Init: [machine]
+2025-09-15 19:32:29,595 [machine.py:validation_init()] - Installation version in database up to date
+2025-09-15 19:32:30,075 [machine.py:check_virt_status()] - No Virtualization Detected
+2025-09-15 19:32:30,084 [machine.py:_find_public_ip()] - Detected Local IP: 192.168.68.124
+2025-09-15 19:32:30,085 [webcam.py:_set_default_host_ip()] - Default public webcam address set: http://192.168.68.124
+2025-09-15 19:32:30,131 [server.py:add_log_rollover_item()] - 
+Systemd unit moonraker.service:
+unit_name: moonraker.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['system.slice', '-.mount', 'sysinit.target', 'network-online.target']
+**After=['network-online.target', 'sysinit.target', '-.mount', 'systemd-journald.socket', 'basic.target', 'system.slice']
+**SupplementaryGroups=['moonraker-admin']
+**EnvironmentFiles=/home/pi/printer_data/systemd/moonraker.env
+**ExecStart=/home/pi/moonraker-env/bin/python $MOONRAKER_ARGS
+**WorkingDirectory=/home/pi/moonraker
+**FragmentPath=/etc/systemd/system/moonraker.service
+**Description=API Server for Klipper SV1
+**User=pi
+2025-09-15 19:32:30,132 [server.py:_initialize_component()] - Performing Component Post Init: [proc_stats]
+2025-09-15 19:32:30,132 [server.py:_initialize_component()] - Performing Component Post Init: [history]
+2025-09-15 19:32:30,156 [server.py:_initialize_component()] - Performing Component Post Init: [announcements]
+2025-09-15 19:32:30,160 [server.py:_initialize_component()] - Performing Component Post Init: [webcam]
+2025-09-15 19:32:30,160 [webcam.py:_set_default_host_ip()] - Default public webcam address set: http://192.168.68.124
+2025-09-15 19:32:30,165 [server.py:_initialize_component()] - Performing Component Post Init: [klippy_connection]
+2025-09-15 19:32:30,165 [server.py:add_log_rollover_item()] - 
+Systemd unit klipper.service:
+unit_name: klipper.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['system.slice', 'sysinit.target', '-.mount']
+**After=['network-online.target', 'systemd-journald.socket', 'basic.target', '-.mount', 'sysinit.target', 'system.slice']
+**SupplementaryGroups=[]
+**EnvironmentFiles=/home/pi/printer_data/systemd/klipper.env
+**ExecStart=/home/pi/klippy-env/bin/python $KLIPPER_ARGS
+**WorkingDirectory=/home/pi/klipper
+**FragmentPath=/etc/systemd/system/klipper.service
+**Description=Klipper 3D Printer Firmware SV1
+**User=pi
+2025-09-15 19:32:30,165 [server.py:_initialize_component()] - Performing Component Post Init: [update_manager]
+2025-09-15 19:32:30,566 [base_deploy.py:log_info()] - PackageDeploy: PackageKit Provider Configured
+2025-09-15 19:32:30,568 [git_deploy.py:log_repo_info()] - Git Repo moonraker Detected:
+Owner: Arksine
+Repository Name: moonraker
+Path: /home/pi/moonraker
+Remote: origin
+Branch: master
+Remote URL: https://github.com/Arksine/moonraker.git
+Recovery URL: https://github.com/Arksine/moonraker.git
+Current Commit SHA: df3965e8967c44e8075da8b21660e211e39e7402
+Upstream Commit SHA: df3965e8967c44e8075da8b21660e211e39e7402
+Current Version: v0.9.3-107-gdf3965e8
+Upstream Version: v0.9.3-107-gdf3965e8
+Rollback Commit: 8f3b30a04f0ffd5902075f15c52bc276e54ff690
+Rollback Branch: master
+Rollback Version: v0.8.0-384-g8f3b30a0
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+Pinned Commit: None
+2025-09-15 19:32:30,571 [git_deploy.py:log_repo_info()] - Git Repo klipper Detected:
+Owner: Klipper3d
+Repository Name: klipper
+Path: /home/pi/klipper
+Remote: origin
+Branch: master
+Remote URL: https://github.com/Klipper3d/klipper
+Recovery URL: https://github.com/Klipper3d/klipper
+Current Commit SHA: bb88985b8d48fa7505fee116eec1c4902361f95d
+Upstream Commit SHA: bb88985b8d48fa7505fee116eec1c4902361f95d
+Current Version: v0.13.0-255-gbb88985b
+Upstream Version: v0.13.0-255-gbb88985b
+Rollback Commit: 6d70050261ec3290f3c2e4015438e4910fd430d0
+Rollback Branch: master
+Rollback Version: v0.12.0-256-g6d700502
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+Pinned Commit: None
+2025-09-15 19:32:30,573 [git_deploy.py:log_repo_info()] - Git Repo beacon Detected:
+Owner: beacon3d
+Repository Name: beacon_klipper
+Path: /home/pi/beacon_klipper
+Remote: origin
+Branch: master
+Remote URL: https://github.com/beacon3d/beacon_klipper.git
+Recovery URL: https://github.com/beacon3d/beacon_klipper.git
+Current Commit SHA: ee5d77094b724e51e47692cd18779c48c7010267
+Upstream Commit SHA: ee5d77094b724e51e47692cd18779c48c7010267
+Current Version: v2.0.0-21-gee5d7709
+Upstream Version: v2.0.0-21-gee5d7709
+Rollback Commit: 83799aa4eb79912e025845cb5a795072a54a2d9b
+Rollback Branch: master
+Rollback Version: v2.0.0-12-g83799aa4
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+Pinned Commit: None
+2025-09-15 19:32:30,576 [git_deploy.py:log_repo_info()] - Git Repo Klipper-Adaptive-Meshing-Purging Detected:
+Owner: kyleisah
+Repository Name: Klipper-Adaptive-Meshing-Purging
+Path: /home/pi/Klipper-Adaptive-Meshing-Purging
+Remote: origin
+Branch: main
+Remote URL: https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging.git
+Recovery URL: https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging.git
+Current Commit SHA: b0dad8ec9ee31cb644b94e39d4b8a8fb9d6c9ba0
+Upstream Commit SHA: b0dad8ec9ee31cb644b94e39d4b8a8fb9d6c9ba0
+Current Version: v1.1.2-13-gb0dad8ec
+Upstream Version: v1.1.2-13-gb0dad8ec
+Rollback Commit: d657271f13fc429b5ca36a4f8956b67c9ddf0558
+Rollback Branch: main
+Rollback Version: v1.1.2-12-gd657271f
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+Pinned Commit: None
+2025-09-15 19:32:30,577 [base_deploy.py:log_info()] - Git Repo octoeverywhere: Pip Version: 24.0, Python Version: 3.11
+Last checked on 2025-09-13 17:33:54.323700+00:00
+2025-09-15 19:32:30,578 [git_deploy.py:log_repo_info()] - Git Repo octoeverywhere Detected:
+Owner: QuinnDamerell
+Repository Name: OctoPrint-OctoEverywhere
+Path: /home/pi/octoeverywhere
+Remote: origin
+Branch: master
+Remote URL: https://github.com/QuinnDamerell/OctoPrint-OctoEverywhere.git
+Recovery URL: https://github.com/QuinnDamerell/OctoPrint-OctoEverywhere.git
+Current Commit SHA: 3ff4018ea5702ab715aa5642b3dfcf2290667dd6
+Upstream Commit SHA: 3ff4018ea5702ab715aa5642b3dfcf2290667dd6
+Current Version: 4.3.20-0-g3ff4018e
+Upstream Version: 4.3.20
+Rollback Commit: 258bb01f3bb49574c5dac650b3d780e4f79de5a5
+Rollback Branch: master
+Rollback Version: 4.3.13-0-g258bb01f
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+Pinned Commit: None
+2025-09-15 19:32:30,580 [git_deploy.py:log_repo_info()] - Git Repo crowsnest Detected:
+Owner: mainsail-crew
+Repository Name: crowsnest
+Path: /home/pi/crowsnest
+Remote: origin
+Branch: master
+Remote URL: https://github.com/mainsail-crew/crowsnest.git
+Recovery URL: https://github.com/mainsail-crew/crowsnest.git
+Current Commit SHA: 059fa8775f60503f7aca4bb4812795997b35b142
+Upstream Commit SHA: 059fa8775f60503f7aca4bb4812795997b35b142
+Current Version: v4.1.16-1-g059fa877
+Upstream Version: v4.1.16-1-g059fa877
+Rollback Commit: d75a3aeb018384e59d03518754f6148c98894ed9
+Rollback Branch: master
+Rollback Version: v4.1.9-1-gd75a3aeb
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+Pinned Commit: None
+2025-09-15 19:32:30,582 [git_deploy.py:log_repo_info()] - Git Repo sonar Detected:
+Owner: mainsail-crew
+Repository Name: sonar
+Path: /home/pi/sonar
+Remote: origin
+Branch: main
+Remote URL: https://github.com/mainsail-crew/sonar.git
+Recovery URL: https://github.com/mainsail-crew/sonar.git
+Current Commit SHA: 3fe23fef07dbc19a9b66bdd111bbd1d574d19955
+Upstream Commit SHA: 3fe23fef07dbc19a9b66bdd111bbd1d574d19955
+Current Version: v0.2.0-0-g3fe23fef
+Upstream Version: v0.2.0-0-g3fe23fef
+Rollback Commit: eacc498a52f79292063b6f9b0e0c191c34c5dc09
+Rollback Branch: main
+Rollback Version: v0.1.3-1-geacc498a
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+Pinned Commit: None
+2025-09-15 19:32:30,582 [base_deploy.py:log_info()] - PackageKit: Next refresh in: 4 Days, 17 Hours, 57 Minutes, 45 Seconds
+2025-09-15 19:32:30,582 [base_deploy.py:log_info()] - Git Repo moonraker: Next refresh in: 4 Days, 18 Hours, 1 Minute, 7 Seconds
+2025-09-15 19:32:30,582 [base_deploy.py:log_info()] - Git Repo klipper: Next refresh in: 4 Days, 18 Hours, 1 Minute, 8 Seconds
+2025-09-15 19:32:30,582 [base_deploy.py:log_info()] - Git Repo beacon: Next refresh in: 4 Days, 17 Hours, 57 Minutes, 48 Seconds
+2025-09-15 19:32:30,582 [base_deploy.py:log_info()] - Git Repo Klipper-Adaptive-Meshing-Purging: Next refresh in: 4 Days, 17 Hours, 57 Minutes, 48 Seconds
+2025-09-15 19:32:30,582 [base_deploy.py:log_info()] - Git Repo octoeverywhere: Next refresh in: 4 Days, 18 Hours, 1 Minute, 41 Seconds
+2025-09-15 19:32:30,583 [base_deploy.py:log_info()] - Git Repo crowsnest: Next refresh in: 4 Days, 17 Hours, 57 Minutes, 49 Seconds
+2025-09-15 19:32:30,583 [base_deploy.py:log_info()] - Git Repo sonar: Next refresh in: 4 Days, 17 Hours, 57 Minutes, 50 Seconds
+2025-09-15 19:32:31,280 [extensions.py:start_unix_server()] - Creating Unix Domain Socket at '/home/pi/printer_data/comms/moonraker.sock'
+2025-09-15 19:32:31,283 [server.py:start_server()] - Starting Moonraker on (0.0.0.0, 7125), Hostname: klippersetup
+2025-09-15 19:32:31,286 [application.py:listen()] - SSL Certificate/Key not configured, aborting HTTPS Server startup
+2025-09-15 19:32:31,541 [klippy_connection.py:_do_connect()] - Klippy Connection Established
+2025-09-15 19:32:31,597 [server.py:add_log_rollover_item()] - 
+Systemd unit klipper.service:
+unit_name: klipper.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['system.slice', '-.mount', 'sysinit.target']
+**After=['-.mount', 'sysinit.target', 'basic.target', 'system.slice', 'network-online.target', 'systemd-journald.socket']
+**SupplementaryGroups=[]
+**EnvironmentFiles=/home/pi/printer_data/systemd/klipper.env
+**ExecStart=/home/pi/klippy-env/bin/python $KLIPPER_ARGS
+**WorkingDirectory=/home/pi/klipper
+**FragmentPath=/etc/systemd/system/klipper.service
+**Description=Klipper 3D Printer Firmware SV1
+**User=pi
+2025-09-15 19:32:31,848 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 127.0.0.1
+2025-09-15 19:32:31,853 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 5.72ms
+2025-09-15 19:32:31,853 [websockets.py:open()] - Websocket Opened: ID: 4106579216, Proxied: False, User Agent: , Host Name: 0.0.0.0
+2025-09-15 19:32:31,856 [server.py:add_log_rollover_item()] - Klipper Version: v0.13.0-255-gbb88985b8-dirty
+2025-09-15 19:32:31,863 [websockets.py:_handle_identify()] - Websocket 4106579216 Client Identified - Name: OctoEverywhere, Version: 4.3.20, Type: agent
+2025-09-15 19:32:32,378 [klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+2025-09-15 19:32:32,379 [klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+2025-09-15 19:32:32,629 [job_state.py:_handle_started()] - Job state initialized: standby
+2025-09-15 19:32:32,889 [klippy_connection.py:_check_ready()] - Klippy ready
+2025-09-15 19:32:33,381 [data_store.py:_init_sensors()] - Configuring available sensors: ['heater_bed', 'temperature_sensor beacon_coil', 'extruder']
+2025-09-15 19:32:34,033 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.68.64
+2025-09-15 19:32:34,034 [application.py:log_request()] - 101 GET /websocket (192.168.68.64) [_TRUSTED_USER_] 1.97ms
+2025-09-15 19:32:34,034 [websockets.py:open()] - Websocket Opened: ID: 4106332304, Proxied: True, User Agent: BBL-Slicer/v01.10.01.50 (dark) Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko), Host Name: klippersetup.local
+2025-09-15 19:32:34,043 [websockets.py:_handle_identify()] - Websocket 4106332304 Client Identified - Name: OctoEverywhere-BrowserAgent, Version: 1.0.0, Type: web
+2025-09-15 19:32:34,810 [application.py:log_request()] - 101 GET /websocket (192.168.68.64) [_TRUSTED_USER_] 1.62ms
+2025-09-15 19:32:34,810 [websockets.py:open()] - Websocket Opened: ID: 4106333840, Proxied: True, User Agent: PrusaSlicer/2.9.2 (Windows), Host Name: 192.168.68.124
+2025-09-15 19:32:34,819 [websockets.py:_handle_identify()] - Websocket 4106333840 Client Identified - Name: OctoEverywhere-BrowserAgent, Version: 1.0.0, Type: web
+2025-09-15 19:32:39,968 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.68.56
+2025-09-15 19:32:42,311 [application.py:log_request()] - 101 GET /websocket (192.168.68.56) [_TRUSTED_USER_] 1.46ms
+2025-09-15 19:32:42,311 [websockets.py:open()] - Websocket Opened: ID: 4106307344, Proxied: True, User Agent: BBL-Slicer/v01.10.01.50 (dark) Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko), Host Name: 192.168.68.124
+2025-09-15 19:32:42,321 [websockets.py:_handle_identify()] - Websocket 4106307344 Client Identified - Name: OctoEverywhere-BrowserAgent, Version: 1.0.0, Type: web
+2025-09-15 19:32:42,423 [application.py:log_request()] - 101 GET /websocket?token=MJYR5T5UFLKDM3PQXYYZBS6REV5YXMQI (192.168.68.56) [_TRUSTED_USER_] 1.31ms
+2025-09-15 19:32:42,423 [websockets.py:open()] - Websocket Opened: ID: 4106306608, Proxied: False, User Agent: BBL-Slicer/v01.10.01.50 (dark) Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko), Host Name: 192.168.68.124
+2025-09-15 19:32:42,431 [websockets.py:_handle_identify()] - Websocket 4106306608 Client Identified - Name: fluidd, Version: 1.34.4-564242b, Type: web
+2025-09-15 19:32:42,432 [file_manager.py:get_file_list()] - Updating File List <config>...
+2025-09-15 19:39:01,805 [application.py:prepare()] - Upload Request Received from 192.168.68.56
+Content-Type: multipart/form-data; boundary=------------------------4y1Bd4NDGj1ZIulSEVcuCG
+2025-09-15 19:39:04,658 [application.py:post()] - Processing Uploaded File: PVBpaperVase-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 19:39:05,001 [shell_command.py:pipe_data_received()] - INFO:prepropress_cancellation:Shapely not found, complex hulls disabled
+
+2025-09-15 19:39:05,002 [shell_command.py:pipe_data_received()] - INFO:metadata:Performing Object Processing on file: PVBpaperVase-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode, sliced by OrcaSlicer
+
+2025-09-15 19:39:13,245 [shell_command.py:_check_proc_success()] - Command (/home/pi/moonraker-env/bin/python /home/pi/moonraker/moonraker/components/file_manager/metadata.py -c /tmp/metacfg-h4gwvhl1.json) successfully finished
+2025-09-15 19:39:13,247 [klippy_apis.py:start_print()] - Requesting Job Start, filename = PVBpaperVase-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 19:39:13,270 [application.py:log_request()] - 201 POST /api/files/local (192.168.68.56) [_TRUSTED_USER_] 11465.93ms
+2025-09-15 19:39:13,308 [job_state.py:_send_job_event()] - Job Started: PVBpaperVase-SV06 Plus 0.6 nozzle-Ellis_Decorative_Standard_15mm3 - 0.6 nozzle-Polysmooth PVB - SV0 - 6Plus 0.6mm.gcode
+2025-09-15 20:00:36,686 [application.py:log_request()] - 101 GET /websocket?token=R3OS4WVKGTF5SV3ZQK62EOSNCMGGE5CD (192.168.68.64) [_TRUSTED_USER_] 2.47ms
+2025-09-15 20:00:36,687 [websockets.py:open()] - Websocket Opened: ID: 4107061872, Proxied: False, User Agent: BBL-Slicer/v01.10.01.50 (dark) Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko), Host Name: klippersetup.local
+2025-09-15 20:00:36,722 [websockets.py:_handle_identify()] - Websocket 4107061872 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2025-09-15 20:00:36,723 [file_manager.py:get_file_list()] - Updating File List <config>...
+2025-09-15 20:24:07,303 [websockets.py:on_close()] - Websocket Closed: ID: 4106333840 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.20
+2025-09-15 20:24:07,313 [websockets.py:on_close()] - Websocket Closed: ID: 4107061872 Close Code: None, Close Reason: None, Pong Time Elapsed: 20.42
+2025-09-15 20:24:07,314 [websockets.py:on_close()] - Websocket Closed: ID: 4106332304 Close Code: None, Close Reason: None, Pong Time Elapsed: 1.05
+2025-09-15 20:33:25,517 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 127.0.0.1
+2025-09-15 20:43:25,520 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 192.168.68.56
+2025-09-15 20:59:47,725 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.68.63
+2025-09-15 20:59:47,726 [application.py:log_request()] - 101 GET /websocket (192.168.68.63) [_TRUSTED_USER_] 1.71ms
+2025-09-15 20:59:47,726 [websockets.py:open()] - Websocket Opened: ID: 4106259760, Proxied: True, User Agent: Dart/3.8 (dart:io), Host Name: 192.168.68.124
+2025-09-15 20:59:47,775 [websockets.py:_handle_identify()] - Websocket 4106259760 Client Identified - Name: Mobileraker-android, Version: 2.9.2-657, Type: mobile
+2025-09-15 21:00:19,483 [websockets.py:on_close()] - Websocket Closed: ID: 4106259760 Close Code: None, Close Reason: None, Pong Time Elapsed: 21.71
+2025-09-15 21:03:25,524 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 192.168.68.64
+2025-09-15 21:03:40,235 [application.py:log_request()] - 101 GET /websocket (192.168.68.63) [_TRUSTED_USER_] 1.87ms
+2025-09-15 21:03:40,235 [websockets.py:open()] - Websocket Opened: ID: 4106338480, Proxied: True, User Agent: Dart/3.8 (dart:io), Host Name: 192.168.68.124
+2025-09-15 21:03:40,292 [websockets.py:_handle_identify()] - Websocket 4106338480 Client Identified - Name: Mobileraker-android, Version: 2.9.2-657, Type: mobile
+2025-09-15 21:04:12,803 [websockets.py:on_close()] - Websocket Closed: ID: 4106338480 Close Code: None, Close Reason: None, Pong Time Elapsed: 22.39
+2025-09-15 21:44:29,301 [websockets.py:write_to_socket()] - Websocket closed while writing: 4106307344
+2025-09-15 21:44:29,301 [websockets.py:write_to_socket()] - Websocket closed while writing: 4106306608
+2025-09-15 21:44:34,214 [websockets.py:on_close()] - Websocket Closed: ID: 4106307344 Close Code: None, Close Reason: None, Pong Time Elapsed: 44.98
+2025-09-15 21:44:34,287 [websockets.py:on_close()] - Websocket Closed: ID: 4106306608 Close Code: None, Close Reason: None, Pong Time Elapsed: 44.98
+2025-09-15 22:00:13,452 [application.py:log_request()] - 101 GET /websocket (192.168.68.63) [_TRUSTED_USER_] 2.16ms
+2025-09-15 22:00:13,452 [websockets.py:open()] - Websocket Opened: ID: 4107078960, Proxied: True, User Agent: Dart/3.8 (dart:io), Host Name: 192.168.68.124
+2025-09-15 22:00:13,480 [websockets.py:_handle_identify()] - Websocket 4107078960 Client Identified - Name: Mobileraker-android, Version: 2.9.2-657, Type: mobile
+2025-09-15 22:00:19,257 [websockets.py:on_close()] - Websocket Closed: ID: 4107078960 Close Code: None, Close Reason: None, Pong Time Elapsed: 5.81
+2025-09-15 23:03:25,548 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 192.168.68.63

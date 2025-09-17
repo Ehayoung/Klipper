@@ -1,0 +1,259 @@
+-------------------- Log Start | Tue Sep 16 21:39:27 2025 --------------------
+platform: Linux-6.12.34+rpt-rpi-v8-aarch64-with-glibc2.36
+data_path: /home/pi/printer_data
+is_default_data_path: False
+config_file: /home/pi/printer_data/config/moonraker.conf
+backup_config: /home/pi/printer_data/config/.moonraker.conf.bkp
+startup_warnings: []
+verbose: False
+debug: False
+asyncio_debug: False
+is_backup_config: False
+is_python_package: False
+instance_uuid: c75785478569477091eeabee8f32c696
+unix_socket_path: /home/pi/printer_data/comms/moonraker.sock
+structured_logging: False
+software_version: v0.9.3-107-gdf3965e
+git_branch: master
+git_remote: origin
+git_repo_url: https://github.com/Arksine/moonraker.git
+modified_files: []
+unofficial_components: []
+log_file: /home/pi/printer_data/logs/moonraker.log
+python_version: 3.11.2 (main, Apr 28 2025, 14:11:48) [GCC 12.2.0]
+launch_args: /home/pi/moonraker-env/bin/python /home/pi/moonraker/moonraker/moonraker.py -d /home/pi/printer_data
+msgspec_enabled: False
+uvloop_enabled: False
+
+#################### Moonraker Configuration ####################
+
+[server]
+host = 0.0.0.0
+port = 7125
+klippy_uds_address = /home/pi/printer_data/comms/klippy.sock
+
+[authorization]
+trusted_clients = 
+	10.0.0.0/16
+	10.0.0.0/8
+	127.0.0.0/8
+	169.254.0.0/16
+	172.16.0.0/12
+	192.168.0.0/16
+	FE80::/10
+	::1/128
+cors_domains = 
+	http://*.lan
+	http://*.local
+	https://my.mainsail.xyz
+	http://my.mainsail.xyz
+	https://app.fluidd.xyz
+	http://app.fluidd.xyz
+
+[octoprint_compat]
+
+[history]
+
+[update_manager]
+channel = dev
+refresh_interval = 168
+
+[update_manager beacon]
+type = git_repo
+channel = dev
+path = ~/beacon_klipper
+origin = https://github.com/beacon3d/beacon_klipper.git
+env = ~/klippy-env/bin/python
+requirements = requirements.txt
+install_script = install.sh
+is_system_service = False
+managed_services = klipper
+info_tags = 
+	desc=Beacon Surface Scanner
+
+[update_manager Klipper-Adaptive-Meshing-Purging]
+type = git_repo
+channel = dev
+path = ~/Klipper-Adaptive-Meshing-Purging
+origin = https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging.git
+managed_services = klipper
+primary_branch = main
+
+[file_manager]
+enable_object_processing = True
+
+[update_manager octoeverywhere]
+type = git_repo
+channel = beta
+path = /home/pi/octoeverywhere
+origin = https://github.com/QuinnDamerell/OctoPrint-OctoEverywhere.git
+env = /home/pi/octoeverywhere-env/bin/python
+requirements = requirements.txt
+install_script = install.sh
+managed_services = 
+	octoeverywhere
+
+[announcements]
+subscriptions = 
+	octoeverywhere
+
+[update_manager crowsnest]
+type = git_repo
+path = ~/crowsnest
+origin = https://github.com/mainsail-crew/crowsnest.git
+managed_services = crowsnest
+install_script = tools/pkglist.sh
+
+[update_manager sonar]
+type = git_repo
+path = ~/sonar
+origin = https://github.com/mainsail-crew/sonar.git
+primary_branch = main
+managed_services = sonar
+install_script = tools/install.sh
+
+#################################################################
+All Configuration Files:
+/home/pi/printer_data/config/moonraker.conf
+/home/pi/printer_data/config/octoeverywhere-system.cfg
+#################################################################
+Loading Sqlite database provider. Sqlite Version: 3.40.1
+Unsafe Shutdown Count: 55
+
+System Info:
+
+***python***
+  version: (3, 11, 2, 'final', 0)
+  version_string: 3.11.2 (main, Apr 28 2025, 14:11:48) [GCC 12.2.0]
+
+***cpu_info***
+  cpu_count: 4
+  bits: 32bit
+  processor: aarch64
+  cpu_desc: 
+  serial_number: 100000000a426992
+  hardware_desc: 
+  model: Raspberry Pi 4 Model B Rev 1.2
+  total_memory: 3888056
+  memory_units: kB
+
+***sd_info***
+  manufacturer_id: 03
+  manufacturer: Sandisk
+  oem_id: 5344
+  product_name: SR64G
+  product_revision: 8.6
+  serial_number: 83779751
+  manufacturer_date: 7/2023
+  capacity: 59.5 GiB
+  total_bytes: 63864569856
+
+***distribution***
+  name: Raspbian GNU/Linux 12 (bookworm)
+  id: raspbian
+  version: 12
+  version_parts: {'major': '12', 'minor': '', 'build_number': ''}
+  like: debian
+  codename: bookworm
+  release_info: {}
+  kernel_version: 6.12.34+rpt-rpi-v8
+
+***virtualization***
+  virt_type: none
+  virt_identifier: none
+
+***network***
+
+***canbus***
+
+***Allowed Services***
+  klipper_mcu
+  webcamd
+  MoonCord
+  KlipperScreen
+  moonraker-telegram-bot
+  moonraker-obico
+  sonar
+  crowsnest
+  octoeverywhere
+  ratos-configurator
+Module libcamera unavailable, import failed
+
+Systemd unit moonraker.service:
+unit_name: moonraker.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['system.slice', '-.mount', 'sysinit.target', 'network-online.target']
+**After=['network-online.target', 'sysinit.target', '-.mount', 'systemd-journald.socket', 'basic.target', 'system.slice']
+**SupplementaryGroups=['moonraker-admin']
+**EnvironmentFiles=/home/pi/printer_data/systemd/moonraker.env
+**ExecStart=/home/pi/moonraker-env/bin/python $MOONRAKER_ARGS
+**WorkingDirectory=/home/pi/moonraker
+**FragmentPath=/etc/systemd/system/moonraker.service
+**Description=API Server for Klipper SV1
+**User=pi
+
+Systemd unit klipper.service:
+unit_name: klipper.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['system.slice', '-.mount', 'sysinit.target']
+**After=['-.mount', 'sysinit.target', 'basic.target', 'system.slice', 'network-online.target', 'systemd-journald.socket']
+**SupplementaryGroups=[]
+**EnvironmentFiles=/home/pi/printer_data/systemd/klipper.env
+**ExecStart=/home/pi/klippy-env/bin/python $KLIPPER_ARGS
+**WorkingDirectory=/home/pi/klipper
+**FragmentPath=/etc/systemd/system/klipper.service
+**Description=Klipper 3D Printer Firmware SV1
+**User=pi
+Git Repo moonraker: No warnings detected
+Git Repo klipper: No warnings detected
+Git Repo beacon: No warnings detected
+Git Repo Klipper-Adaptive-Meshing-Purging: No warnings detected
+Git Repo octoeverywhere: No warnings detected
+Git Repo crowsnest: No warnings detected
+Git Repo sonar: No warnings detected
+Klipper Version: v0.13.0-255-gbb88985b8-dirty
+2025-09-16 17:39:27,937 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.68.60
+2025-09-16 17:39:27,977 [application.py:log_request()] - 101 GET /websocket?token=HSQQ5NVGRQLN4WFYLKED2RUBIWJRUSGH (192.168.68.60) [_TRUSTED_USER_] 1.99ms
+2025-09-16 17:39:27,977 [websockets.py:open()] - Websocket Opened: ID: 4106742768, Proxied: False, User Agent: BBL-Slicer/v01.10.01.50 (dark) Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko), Host Name: klippersetup.local
+2025-09-16 17:39:27,990 [websockets.py:_handle_identify()] - Websocket 4106742768 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2025-09-16 17:39:27,991 [file_manager.py:get_file_list()] - Updating File List <config>...
+2025-09-16 17:39:28,947 [application.py:log_request()] - 101 GET /websocket (192.168.68.60) [_TRUSTED_USER_] 1.17ms
+2025-09-16 17:39:28,947 [websockets.py:open()] - Websocket Opened: ID: 4107044944, Proxied: True, User Agent: BBL-Slicer/v01.10.01.50 (dark) Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko), Host Name: klippersetup.local
+2025-09-16 17:39:28,987 [application.py:log_request()] - 101 GET /websocket (192.168.68.60) [_TRUSTED_USER_] 1.40ms
+2025-09-16 17:39:28,987 [websockets.py:open()] - Websocket Opened: ID: 4106289424, Proxied: True, User Agent: PrusaSlicer/2.9.2 (Windows), Host Name: 192.168.68.124
+2025-09-16 17:39:29,008 [websockets.py:_handle_identify()] - Websocket 4106289424 Client Identified - Name: OctoEverywhere-BrowserAgent, Version: 1.0.0, Type: web
+2025-09-16 17:39:29,120 [websockets.py:_handle_identify()] - Websocket 4107044944 Client Identified - Name: OctoEverywhere-BrowserAgent, Version: 1.0.0, Type: web
+2025-09-16 17:39:31,002 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.68.68
+2025-09-16 17:39:31,003 [application.py:log_request()] - 101 GET /websocket (192.168.68.68) [_TRUSTED_USER_] 1.53ms
+2025-09-16 17:39:31,003 [websockets.py:open()] - Websocket Opened: ID: 4106246768, Proxied: True, User Agent: PrusaSlicer/2.9.2 (Windows), Host Name: 192.168.68.124
+2025-09-16 17:39:31,010 [websockets.py:_handle_identify()] - Websocket 4106246768 Client Identified - Name: OctoEverywhere-BrowserAgent, Version: 1.0.0, Type: web
+2025-09-16 17:39:31,078 [application.py:log_request()] - 101 GET /websocket (192.168.68.68) [_TRUSTED_USER_] 1.15ms
+2025-09-16 17:39:31,078 [websockets.py:open()] - Websocket Opened: ID: 4107130896, Proxied: True, User Agent: BBL-Slicer/v01.10.01.50 (dark) Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko), Host Name: klippersetup.local
+2025-09-16 17:39:31,088 [websockets.py:_handle_identify()] - Websocket 4107130896 Client Identified - Name: OctoEverywhere-BrowserAgent, Version: 1.0.0, Type: web
+2025-09-16 17:39:33,964 [application.py:log_request()] - 101 GET /websocket?token=ATBV3UGFVKI3OHAGN2IIVQ25SUPN4WBM (192.168.68.68) [_TRUSTED_USER_] 2.26ms
+2025-09-16 17:39:33,965 [websockets.py:open()] - Websocket Opened: ID: 4106259504, Proxied: False, User Agent: BBL-Slicer/v01.10.01.50 (dark) Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko), Host Name: klippersetup.local
+2025-09-16 17:39:33,973 [websockets.py:_handle_identify()] - Websocket 4106259504 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2025-09-16 17:39:33,974 [file_manager.py:get_file_list()] - Updating File List <config>...
+2025-09-16 17:39:48,140 [websockets.py:write_to_socket()] - Websocket closed while writing: 4106742768
+2025-09-16 17:39:48,960 [websockets.py:write_to_socket()] - Websocket closed while writing: 4107044944
+2025-09-16 17:39:49,961 [websockets.py:write_to_socket()] - Websocket closed while writing: 4106289424
+2025-09-16 17:39:52,983 [websockets.py:on_close()] - Websocket Closed: ID: 4106742768 Close Code: None, Close Reason: None, Pong Time Elapsed: 25.01
+2025-09-16 17:39:53,950 [websockets.py:on_close()] - Websocket Closed: ID: 4107044944 Close Code: None, Close Reason: None, Pong Time Elapsed: 25.00
+2025-09-16 17:39:53,991 [websockets.py:on_close()] - Websocket Closed: ID: 4106289424 Close Code: None, Close Reason: None, Pong Time Elapsed: 25.00
+2025-09-16 17:43:03,215 [websockets.py:on_close()] - Websocket Closed: ID: 4106246768 Close Code: 1001, Close Reason: None, Pong Time Elapsed: 22.18
+2025-09-16 17:43:14,267 [websockets.py:on_close()] - Websocket Closed: ID: 4106259504 Close Code: None, Close Reason: None, Pong Time Elapsed: 0.26
+2025-09-16 17:43:14,268 [websockets.py:on_close()] - Websocket Closed: ID: 4107130896 Close Code: None, Close Reason: None, Pong Time Elapsed: 3.16
+2025-09-16 18:43:25,798 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 192.168.68.60
+2025-09-16 18:43:25,798 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 192.168.68.68
+2025-09-16 20:30:19,708 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.68.56
+2025-09-16 20:30:19,715 [application.py:log_request()] - 101 GET /websocket (192.168.68.56) [_TRUSTED_USER_] 4.35ms
+2025-09-16 20:30:19,715 [websockets.py:open()] - Websocket Opened: ID: 4106261776, Proxied: True, User Agent: BBL-Slicer/v01.10.01.50 (dark) Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko), Host Name: 192.168.68.124
+2025-09-16 20:30:19,739 [websockets.py:_handle_identify()] - Websocket 4106261776 Client Identified - Name: OctoEverywhere-BrowserAgent, Version: 1.0.0, Type: web
+2025-09-16 20:30:19,804 [application.py:log_request()] - 101 GET /websocket?token=TGCT3BCDVQUKVX6AWWQCO4N4ZS3AYBXW (192.168.68.56) [_TRUSTED_USER_] 2.85ms
+2025-09-16 20:30:19,804 [websockets.py:open()] - Websocket Opened: ID: 4106734672, Proxied: False, User Agent: BBL-Slicer/v01.10.01.50 (dark) Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko), Host Name: 192.168.68.124
+2025-09-16 20:30:19,826 [websockets.py:_handle_identify()] - Websocket 4106734672 Client Identified - Name: fluidd, Version: 1.34.4-564242b, Type: web
+2025-09-16 20:30:19,829 [file_manager.py:get_file_list()] - Updating File List <config>...
